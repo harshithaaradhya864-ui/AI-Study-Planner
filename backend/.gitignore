@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+yarn.lock
+
+# Environment Variables (VERY IMPORTANT)
+.env
+.env.local
+
+# Firebase Admin Key
+serviceAccountKey.json
+
+# Logs
+npm-debug.log
+yarn-error.log
+logs/
+*.log
+
+# Build files (if generated)
+dist/
+build/
+
+# OS / Editor Junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

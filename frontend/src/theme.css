@@ -1,0 +1,183 @@
+/* Hide Vite splash / default white/pink background */
+body:not(.app-loaded) {
+  background: #000 !important;
+}
+
+[data-theme="neon"] {
+  --text: #e7ffff;
+  --accent: #00eaff;
+  --accent-soft: rgba(0, 234, 255, 0.28);
+
+  /* 🌌 EXACT DARK NAVY GRADIENT (applies to all neon pages) */
+  --gradient: radial-gradient(
+      circle at left,
+      #00334f 0%,
+      #001c2c 40%,
+      #000f1a 100%
+  );
+
+  /* Card styles */
+  --card-bg: rgba(0, 22, 40, 0.85);
+  --card-border: rgba(0, 234, 255, 0.15);
+  --card-text: #e7ffff;
+  --card-hover-glow:
+      0 0 16px rgba(0, 234, 255, 0.55),
+      0 0 30px rgba(0, 234, 255, 0.28);
+}
+/* ===========================================================
+🌙 DARK THEME
+=========================================================== */
+[data-theme="dark"] {
+  --text: #efefef;
+  --accent: #bbbbbb;
+  --accent-soft: rgba(255,255,255,0.25);
+
+  --gradient: linear-gradient(135deg, #0d0d0d, #171717, #121212);
+
+  --card-bg: rgba(20,20,20,0.9);
+  --card-border: rgba(255,255,255,0.10);
+  --card-text: #efefef;
+
+  --card-hover-glow:
+    0 0 12px rgba(255,255,255,0.45);
+}
+
+/* ===========================================================
+🧊 SLATE THEME
+=========================================================== */
+[data-theme="slate"] {
+  --text: #e2e8f0;
+  --accent: #62a1ff;
+  --accent-soft: rgba(98, 161, 255, 0.25);
+
+  --gradient: linear-gradient(135deg, #0f172a, #1e293b, #0b1220);
+
+  --card-bg: rgba(18, 30, 50, 0.85);
+  --card-border: rgba(98, 161, 255, 0.18);
+  --card-text: #e2e8f0;
+
+  --card-hover-glow:
+    0 0 14px rgba(98,161,255,0.45);
+}
+
+/* ===========================================================
+⚫ CARBON THEME
+=========================================================== */
+[data-theme="carbon"] {
+  --text: #ededed;
+  --accent: #00bfa5;
+  --accent-soft: rgba(0, 191, 165, 0.3);
+
+  --gradient: linear-gradient(135deg, #121212, #1a1a1a, #0d0d0d);
+
+  --card-bg: rgba(18,18,18,0.85);
+  --card-border: rgba(0,191,165,0.18);
+  --card-text: #ededed;
+
+  --card-hover-glow:
+    0 0 14px rgba(0,191,165,0.55);
+}
+
+/* ===========================================================
+💜 PURPLE THEME
+=========================================================== */
+[data-theme="purple"] {
+  --text: #f3dfff;
+  --accent: #c95dff;
+  --accent-soft: rgba(201,93,255,0.35);
+
+  --gradient: linear-gradient(135deg, #35004d, #20002f, #0f0018);
+
+  --card-bg: rgba(40,0,65,0.82);
+  --card-border: rgba(201,93,255,0.22);
+  --card-text: #f3dfff;
+
+  --card-hover-glow:
+    0 0 16px rgba(201,93,255,0.55);
+}
+
+/* ===========================================================
+🟦 CARD STYLE (NO glow unless hovered)
+=========================================================== */
+.dashboard-card,
+.card-box,
+.neon-card,
+.stat-card,
+.theme-box {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  color: var(--card-text) !important;
+
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 20px;
+
+  /* ❗ Remove default glow */
+  box-shadow: none !important;
+
+  transition: 0.35s ease;
+}
+
+/* LED Glow on Hover */
+.dashboard-card:hover,
+.card-box:hover,
+.neon-card:hover,
+.stat-card:hover,
+.theme-box:hover {
+  box-shadow: var(--card-hover-glow) !important;
+  border-color: var(--accent) !important;
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* ===========================================================
+🔘 TOGGLE SWITCH (Works for ALL themes)
+=========================================================== */
+.settings-toggle {
+  position: relative;
+  width: 54px;
+  height: 28px;
+  background: var(--card-border);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.settings-toggle input {
+  display: none;
+}
+
+.settings-toggle .slider {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  top: 3px;
+  left: 3px;
+  background: var(--text);
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+/* Checked */
+.settings-toggle input:checked + .slider {
+  transform: translateX(24px);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+/* Teal glow on left side exactly like screenshot */
+body[data-theme="neon"]::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle,
+    rgba(0, 190, 255, 0.28) 0%,
+    rgba(0, 190, 255, 0.08) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+

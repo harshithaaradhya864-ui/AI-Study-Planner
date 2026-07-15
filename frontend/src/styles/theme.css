@@ -1,0 +1,134 @@
+/* =========================================
+🌟 DEFAULT NEON THEME (Default)
+========================================= */
+:root,
+[data-theme="neon"] {
+  --bg: #001119;
+  --bg-secondary: #021c2b;
+  --text: #e7ffff;
+  --accent: #00eaff;
+  --glow: 0px 0px 12px #00eaff;
+  --gradient: linear-gradient(135deg, #001a33, #00091a, #002244, #00040a);
+  --grid-color: rgba(0,255,255,0.07);
+  --blob-color: rgba(0, 200, 255, 0.6);
+}
+
+/* 🌞 LIGHT THEME (Animated) */
+[data-theme="light"] {
+  --bg: #fafafa;
+  --bg-secondary: #ffffff;
+  --text: #222;
+  --accent: #0077ff;
+  --glow: none;
+  --gradient: linear-gradient(135deg, #ffffff, #e3e8ef, #d7e3ff);
+  --grid-color: rgba(0,0,0,0.05);
+  --blob-color: rgba(150,180,255,0.4);
+}
+
+/* 🌒 DARK THEME (Animated) */
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --bg-secondary: #121212;
+  --text: #ffffff;
+  --accent: #35c2ff;
+  --glow: none;
+  --gradient: linear-gradient(135deg, #000000, #1a1a1a, #0c0c0c, #002a3e);
+  --grid-color: rgba(255,255,255,0.06);
+  --blob-color: rgba(0,120,255,0.25);
+}
+
+/* 💜 PURPLE NEON (Animated) */
+[data-theme="purple"] {
+  --bg: #1a002e;
+  --bg-secondary: #2b0045;
+  --text: #f7e6ff;
+  --accent: #c95dff;
+  --glow: 0 0 12px #c95dff;
+  --gradient: linear-gradient(135deg, #280046, #12002a, #3b007a, #6c00d4);
+  --grid-color: rgba(255,0,255,0.08);
+  --blob-color: rgba(170,0,255,0.45);
+}
+
+/* 🟩 MATRIX THEME (Animated Green Cyber) */
+[data-theme="matrix"] {
+  --bg: #000d00;
+  --bg-secondary: #001a00;
+  --text: #00ff9f;
+  --accent: #00ff41;
+  --glow: 0 0 15px #00ff41;
+  --gradient: linear-gradient(135deg, #001900, #000000, #003300, #001a00);
+  --grid-color: rgba(0,255,65,0.08);
+  --blob-color: rgba(0,255,65,0.35);
+}
+
+/* =========================================
+🌌 ANIMATED BACKGROUND FOR ALL THEMES
+========================================= */
+body {
+  background: var(--gradient);
+  background-size: 300% 300%;
+  animation: neonShift 12s ease infinite;
+  color: var(--text);
+  transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+/* Gradient Animation */
+@keyframes neonShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🔳 Animated Grid Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+
+  background:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.25;
+}
+
+/* 🔮 Glowing Blobs */
+body::before {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(180px);
+  opacity: 0.35;
+  z-index: -1;
+  top: -150px;
+  left: -150px;
+  background: var(--blob-color);
+}
+
+/* =========================================
+🔧 UI ELEMENT BINDINGS
+========================================= */
+
+.neon-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--accent);
+  box-shadow: var(--glow);
+  transition: 0.3s;
+}
+
+.neon-text {
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+button {
+  color: var(--text);
+  border-color: var(--accent);
+  transition: 0.25s;
+}
+
+

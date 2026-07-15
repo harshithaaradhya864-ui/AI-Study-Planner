@@ -1,0 +1,131 @@
+/* =========================================
+🌟 LOGIN PAGE WRAPPER (CENTERED)
+========================================= */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* ❌ REMOVE STATIC BACKGROUND — ALLOW GLOBAL THEME */
+  background: transparent;
+}
+
+/* =========================================
+🌟 GLASS LOGIN CONTAINER
+========================================= */
+.login-container {
+  width: 420px;
+  padding: 45px 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  text-align: center;
+  color: #fff;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================
+🔤 TITLE
+========================================= */
+.login-container h2 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+
+/* =========================================
+✏ INPUT FIELDS
+========================================= */
+.login-container input {
+  width: 100%;
+  padding: 14px;
+  font-size: 15px;
+  border-radius: 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+
+  outline: none;
+  transition: 0.3s;
+}
+
+.login-container input:focus {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* =========================================
+🔵 PRIMARY LOGIN BUTTON
+========================================= */
+.primary-btn {
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 17px;
+
+  background: var(--accent);
+  color: black;
+
+  transition: 0.25s;
+}
+
+.primary-btn:hover {
+  transform: scale(1.03);
+  box-shadow: var(--glow);
+}
+
+/* =========================================
+⚪ SECONDARY BUTTON
+========================================= */
+.secondary-btn {
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 17px;
+
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  transition: 0.25s;
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.02);
+}
+
+/* =========================================
+🟡 GOOGLE LOGIN BUTTON
+========================================= */
+.google-btn {
+  padding: 14px;
+  width: 100%;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 17px;
+  background: #ffffff;
+  color: #000;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+.google-btn:hover {
+  background: #e6e6e6;
+  transform: scale(1.03);
+}

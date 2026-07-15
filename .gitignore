@@ -1,0 +1,18 @@
+# Dependencies
+**/node_modules/
+
+# Environment files
+**/.env
+
+# Firebase service account
+**/serviceAccountKey.json
+
+# Build output
+**/dist/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
